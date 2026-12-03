@@ -1,4 +1,4 @@
-import{mkdirSync as a,readdirSync as b,readFileSync as c,writeFileSync as d}from'node:fs';
+import{mkdirSync as a,readdirSync as b,readFileSync as c,writeFileSync as d}from'node:fs';process.umask(18);
 const p=process.env,I=p.MAKEFUN_INPUT_DIR??'/input',O=p.MAKEFUN_OUTPUT_DIR??'/output';
 const[EV,ED,EN,ER,EA,EC,EM]=['#VALUE!','#DIV/0!','#NUM!','#REF!','#N/A','#CIRC!','#NAME?'].map(e=>({e}));
 const isE=v=>v?.e;
@@ -55,7 +55,7 @@ if(k==7){let x=N(ev(n[1]));return x/100}
 if(k==4){let z=F[n[1]];return z?z(n[2]):EM}
 let a=ev(n[2]),o=n[1];
 if(o=='&'){let s=T(a);return s+T(ev(n[3]))}
-if(o=='='||o=='<>'||o=='<'||o=='>'||o=='<='||o=='>='){if(isE(a))return a;let b=ev(n[3]);if(isE(b))return b;let d=E(a,b);return o=='='?d==0:o=='<>'?d!=0:o=='<'?d<0:o=='>'?d>0:o=='<='?d<=0:d>=0}
+if('=<> <= >='.includes(o)){if(isE(a))return a;let b=ev(n[3]);if(isE(b))return b;let d=E(a,b);return o=='='?d==0:o=='<>'?d!=0:o=='<'?d<0:o=='>'?d>0:o=='<='?d<=0:d>=0}
 if(isE(a))return a;let x=N(a),b=ev(n[3]);if(isE(b))return b;let y=N(b);
 if(o=='+')return f(x+y);if(o=='-')return f(x-y);if(o=='*')return f(x*y);
 if(o=='/')return y==0?ED:f(x/y);
